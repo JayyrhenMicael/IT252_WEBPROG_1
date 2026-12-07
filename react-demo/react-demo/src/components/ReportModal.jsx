@@ -1,89 +1,125 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-export default function AddMemberForm({ onAddMember, isDark }) {
-    const [name, setName] = useState("");
-    const [role, setRole] = useState("");
-    const [department, setDepartment] = useState("SOCIT");
+export default function ReportModal({ isOpen, onClose, onAddTicket }) {
+    const [title, setTitle] = useState('');
+    const [location, setLocation] = useState('');
+    const [category, setCategory] = useState('HVAC / Aircon');
+    const [priority, setPriority] = useState('Medium');
+    const [error, setError] = useState('');
 
-    function handleSubmit(e) {
+    if (!isOpen) return null;
+
+    const handleSubmit = (e) => {
         e.preventDefault();
-        if (!name.trim() || !role.trim()) return;
+        if (!title.trim() || !location.trim()) {
+            setError('Please fill in both the issue description and room/floor location.');
+            return;
+        }
 
-        onAddMember({
+        onAddTicket({
             id: Date.now(),
-            name: name.trim(),
-            role: role.trim(),
-            department,
-            online: true,
+            title: title.trim(),
+            location: location.trim(),
+            category,
+            priority,
+            status: 'Pending',
+            reportedAt: 'Just now',
         });
 
-        setName("");
-        setRole("");
-        setDepartment("SOCIT");
-    }
-
-    const inputStyle = isDark
-        ? "border-slate-700 bg-slate-800 text-white placeholder-slate-400 focus:border-blue-500"
-        : "border-slate-200 bg-slate-100 text-slate-800 placeholder-slate-400 focus:border-slate-400";
+        setTitle('');
+        setLocation('');
+        setCategory('HVAC / Aircon');
+        setPriority('Medium');
+        setError('');
+        onClose();
+    };
 
     return (
-        <form
-            onSubmit={handleSubmit}
-            className={`rounded-2xl border p-6 shadow-sm transition-colors ${
-                isDark
-                    ? "border-slate-800 bg-slate-900"
-                    : "border-slate-200/80 bg-white"
-            }`}
-        >
-            <h2
-                className={`mb-4 text-left text-xs font-bold tracking-wider uppercase ${
-                    isDark ? "text-slate-300" : "text-slate-800"
-                }`}
-            >
-                ADD NEW MEMBER
-            </h2>
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 text-white shadow-xl">
+                <div className="flex items-center justify-between mb-4">
+                    <h2 className="text-xl font-bold">Submit Maintenance Report</h2>
+                    <button onClick={onClose} className="text-slate-400 hover:text-white text-lg cursor-pointer">
+                        ✕
+                    </button>
+                </div>
 
-            <div className="space-y-3">
-                <input
-                    type="text"
-                    placeholder="Full name (e.g Juan Santos)"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className={`w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition ${inputStyle}`}
-                />
+                {error && (
+                    <div className="bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs p-3 rounded-lg mb-4">
+                        {error}
+                    </div>
+                )}
 
-                <input
-                    type="text"
-                    placeholder="Role (e.g. Frontend Developer)"
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    className={`w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition ${inputStyle}`}
-                />
+                <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+                    <div>
+                        <label className="block text-slate-300 mb-1">Issue Description</label>
+                        <input
+                            type="text"
+                            placeholder="e.g., Split-type AC leaking water"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                        />
+                    </div>
 
-                <select
-                    value={department}
-                    onChange={(e) => setDepartment(e.target.value)}
-                    className={`w-full rounded-lg border px-4 py-2.5 text-sm outline-none transition ${inputStyle}`}
-                >
-                    <option value="SOCIT">SOCIT</option>
-                    <option value="SOMA">SOMA</option>
-                    <option value="SOE">SOE</option>
-                    <option value="SOM">SOM</option>
-                </select>
+                    <div>
+                        <label className="block text-slate-300 mb-1">Room / Floor Location</label>
+                        <input
+                            type="text"
+                            placeholder="e.g., Room 405, 4th Floor"
+                            value={location}
+                            onChange={(e) => setLocation(e.target.value)}
+                            className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                        />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                        <div>
+                            <label className="block text-slate-300 mb-1">Category</label>
+                            <select
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                            >
+                                <option value="HVAC / Aircon">HVAC / Aircon</option>
+                                <option value="Electrical">Electrical</option>
+                                <option value="IT / Lab Equipment">IT / Lab Equipment</option>
+                                <option value="Plumbing">Plumbing</option>
+                                <option value="Furniture">Furniture</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="block text-slate-300 mb-1">Priority</label>
+                            <select
+                                value={priority}
+                                onChange={(e) => setPriority(e.target.value)}
+                                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white"
+                            >
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div className="flex justify-end gap-2 pt-3">
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold cursor-pointer"
+                        >
+                            Submit Ticket
+                        </button>
+                    </div>
+                </form>
             </div>
-
-            <div className="mt-4 flex justify-center">
-                <button
-                    type="submit"
-                    className={`rounded-lg border px-5 py-2 text-sm font-semibold shadow-2xs transition ${
-                        isDark
-                            ? "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
-                            : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-                    }`}
-                >
-                    + Add Member
-                </button>
-            </div>
-        </form>
+        </div>
     );
 }
