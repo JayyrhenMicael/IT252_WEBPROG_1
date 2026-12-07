@@ -50,12 +50,12 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
   const handleAddTicket = (newTicket) => {
     setTickets([newTicket, ...tickets]);
-    setToastMessage(`Ticket "${newTicket.title}" logged successfully!`);
+    setToastMessage(`Ticket "${newTicket.title}" logged into APC FixIT.`);
     setTimeout(() => setToastMessage(''), 3500);
   };
 
@@ -78,86 +78,115 @@ export default function App() {
 
   return (
       <div
-          className={`min-h-screen flex flex-col transition-colors ${
-              isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
+          className={`min-h-screen flex ${
+              isDark ? 'bg-slate-950 text-slate-100' : 'bg-[#f4f6f9] text-slate-800'
           }`}
       >
+        {/* Left APC Sidebar + Fixed Top Portal Bar */}
         <Navbar
             onOpenModal={() => setIsModalOpen(true)}
             totalTickets={tickets.filter((t) => t.status !== 'Resolved').length}
+            activeFilter={activeFilter}
+            onSelectFilter={setActiveFilter}
             isDark={isDark}
             onToggleDark={() => setIsDark(!isDark)}
         />
 
-        {toastMessage && (
-            <div className="bg-emerald-500/15 border-b border-emerald-500/30 text-emerald-500 text-xs font-medium py-2.5 px-4 text-center">
-              ✓ {toastMessage}
-            </div>
-        )}
-
-        <main className="max-w-6xl w-full mx-auto px-4 pt-8 flex-1">
-          <header className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h1 className={`text-3xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                Facility Issue Tracker
+        {/* Right Main Content + Navy Footer */}
+        <div className="flex-1 flex flex-col pt-13 min-w-0">
+          <main className="p-6 flex-1">
+            {/* Page Title matching APC "Subject Offering" header */}
+            <div className="flex items-center gap-2.5 mb-5">
+              <span className="text-xl">☷</span>
+              <h1 className="text-2xl font-normal tracking-tight">
+                Facility Maintenance Reports
               </h1>
-              <p className={`text-sm mt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                Report campus maintenance concerns and monitor repair status in real time.
-              </p>
             </div>
 
-            <input
-                type="text"
-                placeholder="Search room, issue, or category..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className={`border rounded-lg px-4 py-2 text-sm w-full md:w-72 focus:outline-none focus:border-amber-500 ${
+            {toastMessage && (
+                <div className="bg-emerald-600 text-white text-xs px-4 py-2.5 rounded mb-4">
+                  ✓ {toastMessage}
+                </div>
+            )}
+
+            {/* White Portal Panel matching APC "Master List" card */}
+            <div
+                className={`border rounded ${
                     isDark
-                        ? 'bg-slate-900 border-slate-800 text-white placeholder-slate-500'
-                        : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400'
+                        ? 'bg-slate-900 border-slate-800'
+                        : 'bg-white border-slate-200 shadow-2xs'
                 }`}
-            />
-          </header>
-
-          <div className="flex flex-wrap gap-2 mb-6">
-            {STATUS_TABS.map((tab) => (
-                <button
-                    key={tab}
-                    onClick={() => setActiveFilter(tab)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
-                        activeFilter === tab
-                            ? 'bg-amber-500 text-slate-950'
-                            : isDark
-                                ? 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'
-                                : 'bg-white text-slate-600 border border-slate-300 hover:text-slate-900'
-                    }`}
-                >
-                  {tab}
-                </button>
-            ))}
-          </div>
-
-          {filteredTickets.length > 0 ? (
-              <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {filteredTickets.map((ticket) => (
-                    <TicketCard
-                        key={ticket.id}
-                        {...ticket}
-                        isDark={isDark}
-                        onStatusChange={handleStatusChange}
-                    />
-                ))}
-              </section>
-          ) : (
+            >
+              {/* Card Subheader */}
               <div
-                  className={`text-center py-16 border border-dashed rounded-xl text-slate-500 ${
-                      isDark ? 'border-slate-800' : 'border-slate-300'
+                  className={`px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2 ${
+                      isDark ? 'border-slate-800' : 'border-slate-200'
                   }`}
               >
-                No maintenance tickets match your current filter.
+                <button
+                    onClick={() => setIsModalOpen(true)}
+                    className="text-xs font-medium text-[#263973] dark:text-[#e5a93c] hover:underline cursor-pointer"
+                >
+                  + Master List of Facility Issues
+                </button>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {STATUS_TABS.map((tab) => (
+                      <button
+                          key={tab}
+                          onClick={() => setActiveFilter(tab)}
+                          className={`px-3 py-1 rounded text-xs font-medium transition cursor-pointer ${
+                              activeFilter === tab
+                                  ? 'bg-[#e5a93c] text-white'
+                                  : isDark
+                                      ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          }`}
+                      >
+                        {tab}
+                      </button>
+                  ))}
+                </div>
               </div>
-          )}
-        </main>
+
+              {/* Filter Input + Cards Body */}
+              <div className="p-5">
+                <div className="mb-5">
+                  <input
+                      type="text"
+                      placeholder="Filter by room, issue, or category..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className={`border rounded px-3.5 py-2 text-xs w-full max-w-md focus:outline-none focus:border-[#263973] ${
+                          isDark
+                              ? 'bg-slate-950 border-slate-700 text-white placeholder-slate-500'
+                              : 'bg-white border-slate-300 text-slate-800 placeholder-slate-400'
+                      }`}
+                  />
+                </div>
+
+                {filteredTickets.length > 0 ? (
+                    <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {filteredTickets.map((ticket) => (
+                          <TicketCard
+                              key={ticket.id}
+                              {...ticket}
+                              isDark={isDark}
+                              onStatusChange={handleStatusChange}
+                          />
+                      ))}
+                    </section>
+                ) : (
+                    <div className="text-center py-12 border border-dashed border-slate-300/60 rounded text-xs text-slate-400">
+                      No maintenance tickets match your filter.
+                    </div>
+                )}
+              </div>
+            </div>
+          </main>
+
+          <Footer />
+        </div>
 
         <ReportModal
             isOpen={isModalOpen}
@@ -165,8 +194,6 @@ export default function App() {
             onAddTicket={handleAddTicket}
             isDark={isDark}
         />
-
-        <Footer isDark={isDark} />
       </div>
   );
 }

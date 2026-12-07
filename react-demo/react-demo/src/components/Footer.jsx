@@ -1,16 +1,11 @@
-export default function Footer({ isDark }) {
+export default function Footer() {
     return (
-        <footer
-            className={`border-t text-xs py-6 mt-12 transition-colors ${
-                isDark
-                    ? 'border-slate-800 bg-slate-950 text-slate-500'
-                    : 'border-slate-200 bg-slate-100 text-slate-600'
-            }`}
-        >
-            <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-                <p>FixIT Campus Facility Maintenance System — USERDES React Rebuild</p>
-                <p>Built with React, Vite & Tailwind CSS</p>
-            </div>
+        <footer className="bg-[#263973] text-white text-xs py-3.5 px-6 mt-auto">
+            <p>
+                Copyright © 2026{' '}
+                <span className="text-[#e5a93c] font-semibold">Asia Pacific College</span>.
+                All rights reserved. — FixIT Campus Maintenance Portal
+            </p>
         </footer>
     );
 }
