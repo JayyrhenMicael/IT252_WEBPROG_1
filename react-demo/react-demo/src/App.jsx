@@ -50,7 +50,7 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const [toastMessage, setToastMessage] = useState('');
 
   const handleAddTicket = (newTicket) => {
@@ -82,7 +82,6 @@ export default function App() {
               isDark ? 'bg-slate-950 text-slate-100' : 'bg-[#f4f6f9] text-slate-800'
           }`}
       >
-        {/* Left APC Sidebar + Fixed Top Portal Bar */}
         <Navbar
             onOpenModal={() => setIsModalOpen(true)}
             totalTickets={tickets.filter((t) => t.status !== 'Resolved').length}
@@ -92,13 +91,11 @@ export default function App() {
             onToggleDark={() => setIsDark(!isDark)}
         />
 
-        {/* Right Main Content + Navy Footer */}
-        <div className="flex-1 flex flex-col pt-13 min-w-0">
-          <main className="p-6 flex-1">
-            {/* Page Title matching APC "Subject Offering" header */}
+        <div className="flex-1 flex flex-col pt-14 min-w-0">
+          <main className="p-4 sm:p-6 flex-1">
             <div className="flex items-center gap-2.5 mb-5">
               <span className="text-xl">☷</span>
-              <h1 className="text-2xl font-normal tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-normal tracking-tight">
                 Facility Maintenance Reports
               </h1>
             </div>
@@ -109,7 +106,6 @@ export default function App() {
                 </div>
             )}
 
-            {/* White Portal Panel matching APC "Master List" card */}
             <div
                 className={`border rounded ${
                     isDark
@@ -117,15 +113,16 @@ export default function App() {
                         : 'bg-white border-slate-200 shadow-2xs'
                 }`}
             >
-              {/* Card Subheader */}
               <div
-                  className={`px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2 ${
+                  className={`px-4 sm:px-5 py-3.5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                       isDark ? 'border-slate-800' : 'border-slate-200'
                   }`}
               >
                 <button
                     onClick={() => setIsModalOpen(true)}
-                    className="text-xs font-medium text-[#263973] dark:text-[#e5a93c] hover:underline cursor-pointer"
+                    className={`text-xs font-medium text-left hover:underline cursor-pointer ${
+                        isDark ? 'text-[#e5a93c]' : 'text-[#263973]'
+                    }`}
                 >
                   + Master List of Facility Issues
                 </button>
@@ -149,15 +146,14 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Filter Input + Cards Body */}
-              <div className="p-5">
+              <div className="p-4 sm:p-5">
                 <div className="mb-5">
                   <input
                       type="text"
                       placeholder="Filter by room, issue, or category..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className={`border rounded px-3.5 py-2 text-xs w-full max-w-md focus:outline-none focus:border-[#263973] ${
+                      className={`border rounded px-3.5 py-2 text-xs w-full sm:max-w-md focus:outline-none focus:border-[#263973] ${
                           isDark
                               ? 'bg-slate-950 border-slate-700 text-white placeholder-slate-500'
                               : 'bg-white border-slate-300 text-slate-800 placeholder-slate-400'
