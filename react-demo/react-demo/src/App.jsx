@@ -1,124 +1,144 @@
-import { useState } from "react";
-import Navbar from "./components/Navbar";
-import AddMemberForm from "./components/AddMemberForm";
-import MemberCard from "./components/MemberCard";
-import "./index.css";
+import { useState } from 'react';
+import Navbar from './components/Navbar';
+import TicketCard from './components/TicketCard';
+import ReportModal from './components/ReportModal';
+import Footer from './components/Footer';
+
+const INITIAL_TICKETS = [
+  {
+    id: 1,
+    title: 'Aircon not cooling properly',
+    location: 'Room 402 — Computer Lab',
+    category: 'HVAC / Aircon',
+    priority: 'High',
+    status: 'Pending',
+    reportedAt: 'Today, 8:30 AM',
+  },
+  {
+    id: 2,
+    title: 'Flickering overhead LED panel',
+    location: '3rd Floor Hallway (East Wing)',
+    category: 'Electrical',
+    priority: 'Medium',
+    status: 'In Progress',
+    reportedAt: 'Yesterday, 2:15 PM',
+  },
+  {
+    id: 3,
+    title: 'Projector HDMI port loose',
+    location: 'Room 508 — Lecture Hall',
+    category: 'IT / Lab Equipment',
+    priority: 'High',
+    status: 'Pending',
+    reportedAt: 'Dec 6, 10:00 AM',
+  },
+  {
+    id: 4,
+    title: 'Leaking sink faucet',
+    location: '2nd Floor Restroom',
+    category: 'Plumbing',
+    priority: 'Low',
+    status: 'Resolved',
+    reportedAt: 'Dec 5, 4:45 PM',
+  },
+];
+
+const STATUS_TABS = ['All', 'Pending', 'In Progress', 'Resolved'];
 
 export default function App() {
-  const [isDark, setIsDark] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [showOnlineOnly, setShowOnlineOnly] = useState(false);
-  const [members, setMembers] = useState([
-    {
-      id: 1,
-      name: "Juan Santos",
-      role: "Frontend Developer",
-      department: "SOCIT",
-      online: true,
-    },
-    {
-      id: 2,
-      name: "Maria Garcia",
-      role: "Backend Developer",
-      department: "SOCIT",
-      online: false,
-    },
-    {
-      id: 3,
-      name: "Pedro Martinez",
-      role: "UI/UX Designer",
-      department: "SOCIT",
-      online: true,
-    },
-  ]);
+  const [tickets, setTickets] = useState(INITIAL_TICKETS);
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const onlineCount = members.filter((m) => m.online).length;
+  const handleAddTicket = (newTicket) => {
+    setTickets([newTicket, ...tickets]);
+  };
 
-  function handleAddMember(newMember) {
-    setMembers((prev) => [...prev, newMember]);
-  }
-
-  function handleToggleStatus(id) {
-    setMembers((prev) =>
-        prev.map((m) => (m.id === id ? { ...m, online: !m.online } : m))
+  const handleStatusChange = (id, newStatus) => {
+    setTickets(
+        tickets.map((ticket) =>
+            ticket.id === id ? { ...ticket, status: newStatus } : ticket
+        )
     );
-  }
+  };
 
-  function handleDeleteMember(id) {
-    setMembers((prev) => prev.filter((m) => m.id !== id));
-  }
-
-  const filteredMembers = members.filter((member) => {
-    const query = searchQuery.toLowerCase();
+  const filteredTickets = tickets.filter((ticket) => {
+    const matchesStatus = activeFilter === 'All' || ticket.status === activeFilter;
     const matchesSearch =
-        member.name.toLowerCase().includes(query) ||
-        member.role.toLowerCase().includes(query) ||
-        member.department.toLowerCase().includes(query);
-
-    const matchesOnline = showOnlineOnly ? member.online : true;
-
-    return matchesSearch && matchesOnline;
+        ticket.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        ticket.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        ticket.category.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesStatus && matchesSearch;
   });
 
   return (
-      <div
-          className={`min-h-screen transition-colors ${
-              isDark ? "bg-slate-950 text-white" : "bg-slate-50 text-slate-900"
-          }`}
-      >
+      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
         <Navbar
-            brandName="IT252"
-            onlineCount={onlineCount}
-            totalCount={members.length}
-            isDark={isDark}
-            onToggleDark={() => setIsDark((prev) => !prev)}
+            onOpenModal={() => setIsModalOpen(true)}
+            totalTickets={tickets.filter((t) => t.status !== 'Resolved').length}
         />
 
-        <main className="mx-auto max-w-4xl px-6 py-8">
-          <AddMemberForm onAddMember={handleAddMember} isDark={isDark} />
+        <main className="max-w-6xl w-full mx-auto px-4 pt-8 flex-1">
+          <header className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight text-white">
+                Facility Issue Tracker
+              </h1>
+              <p className="text-slate-400 text-sm mt-1">
+                Report campus maintenance concerns and monitor repair status in real time.
+              </p>
+            </div>
 
-          {/* Search and Filter Bar */}
-          <div className="my-6 flex flex-col items-center gap-4 sm:flex-row">
             <input
                 type="text"
-                placeholder="Search by name, role, or department"
+                placeholder="Search room, issue, or category..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className={`w-full flex-1 rounded-lg border px-4 py-2.5 text-sm outline-none transition ${
-                    isDark
-                        ? "border-slate-800 bg-slate-900 text-white placeholder-slate-400 focus:border-slate-600"
-                        : "border-slate-200 bg-slate-100/80 text-slate-800 placeholder-slate-400 focus:border-slate-400"
-                }`}
+                className="bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-sm text-white placeholder-slate-500 w-full md:w-72 focus:outline-none focus:border-amber-500"
             />
+          </header>
 
-            <label
-                className={`flex cursor-pointer items-center gap-2 text-xs font-semibold select-none ${
-                    isDark ? "text-slate-300" : "text-slate-700"
-                }`}
-            >
-              <input
-                  type="checkbox"
-                  checked={showOnlineOnly}
-                  onChange={(e) => setShowOnlineOnly(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 accent-blue-600"
-              />
-              Show Online Only
-            </label>
-          </div>
-
-          {/* Member Cards Grid */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-            {filteredMembers.map((member) => (
-                <MemberCard
-                    key={member.id}
-                    member={member}
-                    onToggleStatus={handleToggleStatus}
-                    onDelete={handleDeleteMember}
-                    isDark={isDark}
-                />
+          <div className="flex flex-wrap gap-2 mb-6">
+            {STATUS_TABS.map((tab) => (
+                <button
+                    key={tab}
+                    onClick={() => setActiveFilter(tab)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                        activeFilter === tab
+                            ? 'bg-amber-500 text-slate-950'
+                            : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white'
+                    }`}
+                >
+                  {tab}
+                </button>
             ))}
           </div>
+
+          {filteredTickets.length > 0 ? (
+              <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredTickets.map((ticket) => (
+                    <TicketCard
+                        key={ticket.id}
+                        {...ticket}
+                        onStatusChange={handleStatusChange}
+                    />
+                ))}
+              </section>
+          ) : (
+              <div className="text-center py-16 border border-dashed border-slate-800 rounded-xl text-slate-500">
+                No maintenance tickets match your current filter.
+              </div>
+          )}
         </main>
+
+        <ReportModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            onAddTicket={handleAddTicket}
+        />
+
+        <Footer />
       </div>
   );
 }
