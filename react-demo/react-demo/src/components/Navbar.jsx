@@ -1,52 +1,55 @@
-export default function Navbar({
-                                   brandName = "IT252",
-                                   onlineCount = 0,
-                                   totalCount = 0,
-                                   isDark = false,
-                                   onToggleDark = () => {},
-                               }) {
+import { useState } from 'react';
+
+export default function Navbar({ onOpenModal, totalTickets }) {
+    const [menuOpen, setMenuOpen] = useState(false);
+
     return (
-        <header
-            className={`border-b px-6 py-4 transition-colors ${
-                isDark
-                    ? "border-slate-800 bg-slate-900 text-white"
-                    : "border-slate-200 bg-white text-slate-900"
-            }`}
-        >
-            <div className="mx-auto flex max-w-5xl items-center justify-between">
-                <div className="flex items-center gap-3">
-          <span className="text-lg font-extrabold tracking-tight text-slate-400">
-            {brandName}
+        <nav className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
+            <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+          <span className="bg-amber-500 text-slate-950 font-black px-2.5 py-1 rounded-md text-sm tracking-tight">
+            FIXIT
           </span>
-                    <h1 className="text-lg font-bold tracking-tight">
-                        {brandName} Members
-                    </h1>
+                    <span className="font-semibold text-lg tracking-tight">
+            Campus Maintenance
+          </span>
                 </div>
 
-                <div className="flex items-center gap-3">
-          <span
-              className={`rounded-full px-3.5 py-1 text-sm font-semibold ${
-                  isDark
-                      ? "bg-emerald-950 text-emerald-400"
-                      : "bg-emerald-100 text-emerald-700"
-              }`}
-          >
-            Online: {onlineCount} / {totalCount}
-          </span>
-
+                <div className="hidden md:flex items-center gap-6 text-sm text-slate-300">
+                    <span>Active Reports: <strong className="text-white">{totalTickets}</strong></span>
                     <button
-                        type="button"
-                        onClick={onToggleDark}
-                        className={`rounded-lg border px-3.5 py-1.5 text-sm font-medium transition ${
-                            isDark
-                                ? "border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700"
-                                : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-                        }`}
+                        onClick={onOpenModal}
+                        className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
                     >
-                        {isDark ? "Light Mode" : "Dark Mode"}
+                        + Report Issue
                     </button>
                 </div>
+
+                <button
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    className="md:hidden text-slate-300 hover:text-white p-2 border border-slate-700 rounded-lg"
+                    aria-label="Toggle Menu"
+                >
+                    {menuOpen ? '✕' : '☰'}
+                </button>
             </div>
-        </header>
+
+            {menuOpen && (
+                <div className="md:hidden px-4 pb-4 space-y-3 border-t border-slate-800 pt-3">
+                    <p className="text-sm text-slate-300">
+                        Active Reports: <strong className="text-white">{totalTickets}</strong>
+                    </p>
+                    <button
+                        onClick={() => {
+                            setMenuOpen(false);
+                            onOpenModal();
+                        }}
+                        className="w-full bg-amber-500 text-slate-950 font-semibold py-2 rounded-lg"
+                    >
+                        + Report Issue
+                    </button>
+                </div>
+            )}
+        </nav>
     );
 }
