@@ -1,4 +1,4 @@
-import { ArrowRight, Github, Linkedin } from "lucide-react";
+import { ArrowRight, FolderGit2, Briefcase } from "lucide-react";
 
 export default function Hero() {
     return (
@@ -25,7 +25,7 @@ export default function Hero() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition"
                 >
-                    <Github className="w-4 h-4" /> GitHub
+                    <FolderGit2 className="w-4 h-4" /> GitHub
                 </a>
                 <a
                     href="https://www.linkedin.com/in/jayyrhen-micael-45bbb0377/"
@@ -33,7 +33,7 @@ export default function Hero() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition"
                 >
-                    <Linkedin className="w-4 h-4" /> LinkedIn
+                    <Briefcase className="w-4 h-4" /> LinkedIn
                 </a>
             </div>
         </section>

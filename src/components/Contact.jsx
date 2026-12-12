@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, CheckCircle2, Mail, Github, Linkedin } from "lucide-react";
+import { Send, CheckCircle2, Mail, FolderGit2, Briefcase } from "lucide-react";
 
 export default function Contact() {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -38,7 +38,7 @@ export default function Contact() {
                             rel="noreferrer"
                             className="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
                         >
-                            <Github className="w-4 h-4 text-indigo-500" /> github.com/JayyrhenMicael
+                            <FolderGit2 className="w-4 h-4 text-indigo-500" /> github.com/JayyrhenMicael
                         </a>
                         <a
                             href="https://www.linkedin.com/in/jayyrhen-micael-45bbb0377/"
@@ -46,7 +46,7 @@ export default function Contact() {
                             rel="noreferrer"
                             className="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
                         >
-                            <Linkedin className="w-4 h-4 text-indigo-500" /> linkedin.com/in/jayyrhen-micael-45bbb0377
+                            <Briefcase className="w-4 h-4 text-indigo-500" /> linkedin.com/in/jayyrhen-micael-45bbb0377
                         </a>
                     </div>
                 </div>

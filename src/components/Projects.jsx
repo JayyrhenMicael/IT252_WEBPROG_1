@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { projectsData } from "../data/portfolioData";
-import { ExternalLink, Github, Search, X } from "lucide-react";
+import { ExternalLink, FolderGit2, Search, X } from "lucide-react";
 
 export default function Projects() {
     const [selectedCategory, setSelectedCategory] = useState("All");
@@ -90,7 +90,7 @@ export default function Projects() {
                                 </button>
                                 <div className="flex items-center gap-3">
                                     <a href={project.github} target="_blank" rel="noreferrer" aria-label="GitHub Repo">
-                                        <Github className="w-4 h-4 text-slate-500 hover:text-slate-900 dark:hover:text-white" />
+                                        <FolderGit2 className="w-4 h-4 text-slate-500 hover:text-slate-900 dark:hover:text-white" />
                                     </a>
                                     {project.live !== "#" && (
                                         <a href={project.live} target="_blank" rel="noreferrer" aria-label="Live Demo">
