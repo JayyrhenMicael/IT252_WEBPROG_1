@@ -1,3 +1,10 @@
+// Base URL helper so images resolve properly both on localhost and GitHub Pages (/IT252_WEBPROG_1/)
+const BASE = import.meta.env.BASE_URL;
+
+// Profile image path stored in public/images/profile.png
+export const profileImage = `${BASE}images/profile.png`;
+
+// Categorized technical skills rendered dynamically in About.jsx
 export const skillsData = [
     {
         category: "Frontend & UI/UX",
@@ -13,6 +20,7 @@ export const skillsData = [
     },
 ];
 
+// Featured academic & personal IT builds rendered in Projects.jsx
 export const projectsData = [
     {
         id: 1,
@@ -85,5 +93,69 @@ export const projectsData = [
         tech: ["Arduino", "C++", "Embedded Systems"],
         github: "https://github.com/JayyrhenMicael",
         live: "#",
+    },
+];
+
+// Verified LinkedIn Learning certifications rendered in Certifications.jsx
+export const certificationsData = [
+    {
+        id: 1,
+        title: "Learning Git and GitHub",
+        issuer: "LinkedIn Learning",
+        date: "Nov 27, 2026",
+        duration: "3h 50m",
+        skills: ["Git", "GitHub"],
+        credentialId: "b5b40202200018a3802ca29b8a73ae6469ca92ccb99842a902ae47ac7422dfb3",
+        image: `${BASE}images/cert-git.png`,
+    },
+    {
+        id: 2,
+        title: "Programming Foundations: Databases",
+        issuer: "LinkedIn Learning",
+        date: "Nov 20, 2026",
+        duration: "2h 26m",
+        skills: ["Database Development", "Databases", "Programming Foundations"],
+        credentialId: "60ddf27472b8d0ad945ce7cd6fb404e11c8dd3d2c9177d96e957bf74c42699e9",
+        image: `${BASE}images/cert-databases.png`,
+    },
+    {
+        id: 3,
+        title: "Python: Recursion",
+        issuer: "LinkedIn Learning",
+        date: "May 10, 2026",
+        duration: "2h 10m",
+        skills: ["Python", "Programming"],
+        credentialId: "a949a2772c763d3af9799512919abdbe41e58fdbea2395c704784fe94e28fbaf",
+        image: `${BASE}images/cert-python.png`,
+    },
+    {
+        id: 4,
+        title: "Get Ready for Your Coding Interview",
+        issuer: "LinkedIn Learning",
+        date: "Apr 13, 2026",
+        duration: "1h 50m",
+        skills: ["Interview Preparation", "Career Management", "Tech Career Skills"],
+        credentialId: "6a816a9c718f624279a0ee51a78f1c8e76f89da727e3cb1f283791f86b399968",
+        image: `${BASE}images/cert-interview.png`,
+    },
+    {
+        id: 5,
+        title: "Excel Statistics Essential Training: 1",
+        issuer: "LinkedIn Learning",
+        date: "Sep 22, 2025",
+        duration: "3h 37m",
+        skills: ["Statistical Data Analysis", "Microsoft Excel"],
+        credentialId: "a54a47af86cdb07093ed08b2b32748249a647abf6508f86a3a1ed4f5673f1484",
+        image: `${BASE}images/cert-excel.png`,
+    },
+    {
+        id: 6,
+        title: "Working Smarter with Microsoft 365",
+        issuer: "LinkedIn Learning",
+        date: "Sep 02, 2025",
+        duration: "19h 55m",
+        skills: ["Microsoft 365", "Cloud Productivity"],
+        credentialId: "1fb9ca37a238135067610107938b5b9d441e03569cf99ec97189582b7006b5d1",
+        image: `${BASE}images/cert-m365.png`,
     },
 ];
